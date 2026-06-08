@@ -248,16 +248,6 @@ body {
   border-radius:10px;
 }
 
-@media (max-width: 768px) {
-  .header__nav-list {
-    display: none;
-  }
-  
-  .header__container {
-    justify-content: space-between;
-  }
-}
-
 /* ========================================
    Hero Section
    ======================================== */
@@ -1154,9 +1144,10 @@ body {
     height: 180px; 
   }
   
-  .school-categories__track {
+    .school-categories__track {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .must-visit h2 {
     font-size: 36px;
   }
@@ -1208,24 +1199,29 @@ body {
   }
   
   /* Category cards horizontal scrolling fix */
-  .school-categories__slider {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .school-categories__slider::-webkit-scrollbar {
-    display: none;
-  }
-  .school-categories__track {
-    display: flex;
-    gap: 15px;
-  }
-  .school-card {
-    min-width: 85vw;
-    scroll-snap-align: center;
-    flex-shrink: 0;
-  }
-  .school-categories_controls, .school-categories_dots {
+.school-categories__slider {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.school-categories__slider::-webkit-scrollbar {
+  display: none;
+}
+
+.school-categories__track {
+  display: flex !important;
+}
+
+.school-card {
+  flex: 0 0 280px;
+  min-width: 280px;
+  max-width: 280px;
+  scroll-snap-align: start;
+}
+
+  .school-categories__controls, .school-categories__dots {
     display: flex;
   }
   
@@ -1346,6 +1342,14 @@ body {
     margin: 0 auto;
   }
 
+  .header__nav-list {
+    display: none;
+  }
+  
+  .header__container {
+    justify-content: space-between;
+  }
+
 }
 
 @media (max-width: 480px) {
@@ -1379,4 +1383,27 @@ body {
   .header__cta::before {
     width: 38px;
   }
+
+   .school-card {
+    flex: 0 0 240px;
+    min-width: 240px;
+    max-width: 240px;
+  }
+
+  .school-card__image {
+    height: 160px;
+  }
+
+  .school-card__content {
+    padding: 16px;
+  }
+
+  .school-card__title {
+    font-size: 16px;
+  }
+
+  .school-card__description {
+    font-size: 13px;
+  }
+
 }
